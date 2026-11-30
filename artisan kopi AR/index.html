@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#24150f">
+  <meta name="theme-color" content="#eee3d5">
   <meta name="description" content="Buku menu interaktif Kedai Artisan Kopi dengan pengalaman Augmented Reality.">
   <title>Artisan Kopi AR | Kedai Artisan Kopi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,13 +17,19 @@
 <body>
   <main class="shell">
     <header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">✳</span><span>KEDAI<br><b>ARTISAN KOPI</b></span></a><span class="top-note">SIGNATURE COLLECTION · 2026</span></header>
-    <section class="intro">
+    <section class="intro hero">
+      <div class="hero-copy">
       <p class="eyebrow">A MORE IMMERSIVE COFFEE EXPERIENCE</p>
       <h1>Temukan cerita<br><em>di setiap tegukan.</em></h1>
       <p class="lead">Pindai kartu menu dan lihat kreasi minuman Artisan Kopi hadir dalam pengalaman Augmented Reality.</p>
-      <button class="primary" id="startAR">Mulai pengalaman AR <span>↗</span></button>
-      <p class="hint" id="status">Siapkan kartu menu, lalu aktifkan kamera.</p>
+      <button class="primary" id="startAR">Mulai pengalaman AR</button>
+      <p class="hint" id="status" role="status">Siapkan kartu menu, lalu aktifkan kamera.</p>
       <p class="hint"><a href="./assets/markers/marker-reference-photos.zip" download>Unduh lima foto marker untuk dicetak</a></p>
+      </div>
+      <div class="menu-deck" aria-hidden="true">
+        <img class="card-back" src="./assets/markers/matcha-latte.svg" alt="">
+        <img class="card-front" src="./assets/markers/aren-latte.svg" alt="">
+      </div>
     </section>
     <section class="menu-section">
       <div class="section-head"><div><p class="eyebrow">OUR SIGNATURE MENU</p><h2>Temukan favoritmu.</h2></div><span class="count">05 DRINKS</span></div>
