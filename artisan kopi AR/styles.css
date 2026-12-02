@@ -99,3 +99,25 @@ footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid #8a70524d; lin
   .topbar, .intro, .ar-top, .ar-bottom, .scan-tip { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .ar-top, .ar-bottom, .scan-tip { background: #261b16; }
 }
+
+.experience-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.secondary, #tableDrink, .ar-top [data-ambient-toggle], #moveDrink {
+  min-height: 44px; border-radius: 1rem; padding: .5rem .8rem; font: inherit;
+}
+.secondary, #tableDrink { color: var(--ink); background: #fff8ef; border: 1px solid #ac785b; }
+.ar-top [data-ambient-toggle] { width: auto; }
+[data-ambient-toggle][aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ac785b; }
+#tableDialog {
+  width: min(32rem, 94vw); max-height: 90dvh; padding: 1.25rem; color: var(--ink);
+  background: #faf2e9; border: var(--edge); border-radius: 1.5rem; box-shadow: var(--shine);
+}
+#tableDialog::backdrop { background: #21140ec7; }
+.table-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.table-heading h2 { margin: .25rem 0 1rem; }
+#tableDrink { display: block; width: 100%; margin: .35rem 0 .75rem; }
+#tablePreview { height: clamp(9rem, 32dvh, 16rem); border-radius: 1rem; background: #eee0d0; overflow: hidden; }
+#tablePreview canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+#tableOverlay { position: fixed; inset: 0; color: white; background: transparent; }
+#tableOverlay:xr-overlay { background: transparent; }
+#tableDialog:has(#tableOverlay:not([hidden]))::backdrop { background: transparent; }
+.table-bottom { align-items: center; }

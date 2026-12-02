@@ -1,3 +1,5 @@
+import { setCameraAmbient, startAmbient } from "./ambient.js";
+
 const overlay = document.querySelector("#arOverlay");
 const status = document.querySelector("#status");
 const arStatus = document.querySelector("#arStatus");
@@ -6,7 +8,7 @@ const start = document.querySelector("#startAR");
 const close = document.querySelector("#closeAR");
 
 let arSystem = null;
-const labels = [
+export const labels = [
   "Aren Latte",
   "Butterscotch Latte",
   "Seasalt Caramel Latte",
@@ -14,7 +16,7 @@ const labels = [
   "Americano"
 ];
 
-const models = [...document.querySelectorAll(".drink-model")];
+export const models = [...document.querySelectorAll(".drink-model")];
 let loadedModels = 0;
 
 models.forEach((model, index) => {
@@ -69,6 +71,7 @@ async function stopAR() {
 }
 
 start.addEventListener("click", async () => {
+  startAmbient();
   overlay.hidden = false;
   arStatus.textContent = "Memeriksa aset 3D dan menyiapkan kamera…";
 
@@ -116,16 +119,19 @@ start.addEventListener("click", async () => {
 });
 
 close.addEventListener("click", async () => {
+  setCameraAmbient("scan", false);
   await stopAR();
   overlay.hidden = true;
   status.textContent = "Pemindaian ditutup. Anda dapat memulai kembali.";
 });
 
 scene.addEventListener("arReady", () => {
+  if (!overlay.hidden) setCameraAmbient("scan", true);
   arStatus.textContent = "Kamera aktif · cari salah satu marker";
 });
 
 scene.addEventListener("arError", event => {
+  setCameraAmbient("scan", false);
   arStatus.textContent = "AR gagal dimulai. Periksa izin kamera, koneksi internet, dan file target.";
   console.error("MindAR error:", event);
 });

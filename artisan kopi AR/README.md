@@ -34,9 +34,22 @@ Ukuran model dibuat ringan untuk kebutuhan demonstrasi WebAR. Model tetap perlu 
 
 ## Cara menggunakan aplikasi
 1. Buka https://dandielucky.github.io/artisan-kopi-webar/ melalui browser smartphone.
-2. Tekan **Mulai pengalaman AR** dan izinkan akses kamera.
+2. Tekan **Pindai Kartu Menu** dan izinkan akses kamera.
 3. Arahkan kamera ke salah satu foto marker yang dicetak.
 4. Setelah MindAR mengenali foto, model 3D produk terkait akan muncul.
+
+### Taruh di Meja
+
+1. Buka **Taruh di Meja** dan pilih satu dari lima minuman. Geser model pada pratinjau untuk memutarnya.
+2. Di Chrome Android dengan dukungan ARCore, tekan **Buka Kamera AR**. Arahkan kamera ke meja atau lantai dengan cahaya cukup, lalu gerakkan ponsel perlahan.
+3. Cincin muncul saat WebXR menemukan permukaan mendatar. Tahan kamera sebentar hingga gelas muncul otomatis. Tinggi model diseragamkan menjadi sekitar 15 cm.
+4. Gunakan **Pindahkan gelas** untuk mencari posisi baru atau tutup kamera untuk kembali ke pratinjau.
+
+Mode permukaan memakai WebXR Hit Test dan DOM Overlay melalui HTTPS. Perangkat tanpa dukungan WebXR tetap bisa menggunakan pratinjau 3D. Jalankan uji perangkat pada beberapa meja dan lantai untuk memeriksa kestabilan gelas saat kamera bergerak.
+
+### Musik ambient
+
+Tombol **Musik** tersedia di beranda, pemindai kartu dan mode meja. Musik instrumental diputar berulang setelah pengguna menekan tombol musik atau membuka kamera untuk pertama kali. Volume naik perlahan saat sesi kamera aktif dan turun saat sesi berakhir. Browser menyimpan pilihan bisu jika penyimpanan lokal tersedia.
 
 ## Kompilasi marker MindAR
 File `assets/targets/targets.mind` harus tersedia sebelum image tracking berjalan. File tersebut dikompilasi dari lima foto marker pada halaman `compile-targets.html`. Urutan target harus tetap Aren Latte, Butterscotch Latte, Seasalt Caramel Latte, Matcha Latte, Americano.
@@ -58,6 +71,8 @@ Lakukan uji pada smartphone dengan browser modern yang mendukung WebRTC dan WebG
 - `app.js`: pemuatan foto menu, validasi aset, dan pengendalian kamera.
 - `tools/generate_models.py`: generator lima model GLB.
 - `assets/models/`: lima model minuman 3D.
+- `table-ar.js`: pratinjau 3D dan penempatan model di permukaan.
+- `ambient.js`: pemutaran dan kontrol volume musik latar.
 - `compile-targets.html`: kompilasi lima foto menjadi file target MindAR.
 - `assets/markers/marker-reference-photos.zip`: paket lima foto marker.
 - `assets/targets/targets.mind`: file target hasil kompilasi.

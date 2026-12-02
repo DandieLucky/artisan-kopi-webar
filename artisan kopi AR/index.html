@@ -21,8 +21,12 @@
       <div class="hero-copy">
       <p class="eyebrow">A MORE IMMERSIVE COFFEE EXPERIENCE</p>
       <h1>Temukan cerita<br><em>di setiap tegukan.</em></h1>
-      <p class="lead">Pindai kartu menu dan lihat kreasi minuman Artisan Kopi hadir dalam pengalaman Augmented Reality.</p>
-      <button class="primary" id="startAR">Mulai pengalaman AR</button>
+      <p class="lead">Pindai kartu menu atau lihat minuman favoritmu di atas meja melalui Augmented Reality.</p>
+      <div class="experience-actions">
+        <button class="primary" id="startAR">Pindai Kartu Menu</button>
+        <button class="secondary" id="openTable">Taruh di Meja</button>
+        <button class="secondary" data-ambient-toggle type="button" aria-pressed="false">Musik</button>
+      </div>
       <p class="hint" id="status" role="status">Siapkan kartu menu, lalu aktifkan kamera.</p>
       <p class="hint"><a href="./assets/markers/marker-reference-photos.zip" download>Unduh lima foto marker untuk dicetak</a></p>
       </div>
@@ -45,7 +49,7 @@
     <footer><span>© 2026 KEDAI ARTISAN KOPI</span><span>CRAFTED WITH CARE · SERVED WITH CHARACTER</span></footer>
   </main>
   <div class="ar-overlay" id="arOverlay" hidden>
-    <div class="ar-top"><span>ARTISAN KOPI · AR SCANNER</span><button id="closeAR" aria-label="Tutup kamera">✕</button></div>
+    <div class="ar-top"><span>ARTISAN KOPI · AR SCANNER</span><div class="experience-actions"><button data-ambient-toggle type="button" aria-pressed="false">Musik</button><button id="closeAR" aria-label="Tutup kamera">✕</button></div></div>
     <div class="scan-tip">Arahkan kamera ke salah satu gambar menu</div>
     <div class="ar-bottom"><span id="arStatus">Mempersiapkan kamera…</span><span>Pastikan marker terlihat utuh dan terang</span></div>
     <a-scene id="arScene" mindar-image="imageTargetSrc: ./assets/targets/targets.mind; autoStart: false; uiScanning: no; uiLoading: no; maxTrack: 1;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" embedded>
@@ -59,5 +63,33 @@
       <a-entity mindar-image-target="targetIndex: 4"><a-entity class="drink-model" data-drink="americano" gltf-model="./assets/models/americano.glb?v=3" position="0 -0.40 0" scale="0.78 0.78 0.78"></a-entity></a-entity>
     </a-scene>
   </div>
+  <dialog id="tableDialog" aria-labelledby="tableTitle">
+    <div class="table-heading">
+      <h2 id="tableTitle">Taruh di Meja</h2>
+      <form method="dialog"><button class="secondary" aria-label="Tutup Taruh di Meja">✕</button></form>
+    </div>
+    <label for="tableDrink">Pilih minuman</label>
+    <select id="tableDrink"></select>
+    <div id="tablePreview" aria-label="Pratinjau 3D minuman"></div>
+    <p id="tableStatus" class="hint" role="status"></p>
+    <div class="experience-actions">
+      <button class="primary" id="startTable" disabled>Buka Kamera AR</button>
+      <button class="secondary" data-ambient-toggle type="button" aria-pressed="false">Musik</button>
+    </div>
+    <div id="tableOverlay" hidden>
+      <div class="ar-top">
+        <span>TARUH DI MEJA</span>
+        <div class="experience-actions">
+          <button data-ambient-toggle type="button" aria-pressed="false">Musik</button>
+          <button id="endTable" aria-label="Tutup kamera">✕</button>
+        </div>
+      </div>
+      <div class="ar-bottom table-bottom">
+        <span id="placementStatus" role="status">Arahkan kamera ke meja atau lantai yang terang.</span>
+        <button id="moveDrink" type="button" hidden>Pindahkan gelas</button>
+      </div>
+    </div>
+  </dialog>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./table-ar.js"></script>
 </body></html>
