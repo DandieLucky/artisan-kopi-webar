@@ -38,11 +38,11 @@
     <section class="menu-section">
       <div class="section-head"><div><p class="eyebrow">OUR SIGNATURE MENU</p><h2>Temukan favoritmu.</h2></div><span class="count">05 DRINKS</span></div>
       <div class="menu-grid">
-        <article class="drink"><img data-marker-photo="0" src="./assets/markers/aren-latte.svg" alt="Foto marker produk"><div><small>01 · SIGNATURE</small><h3>Aren Latte</h3><p>Espresso, susu creamy dan manis alami gula aren.</p></div></article>
-        <article class="drink"><img data-marker-photo="1" src="./assets/markers/butterscotch-latte.svg" alt="Foto marker produk"><div><small>02 · SIGNATURE</small><h3>Butterscotch Latte</h3><p>Perpaduan espresso dan butterscotch yang lembut.</p></div></article>
-        <article class="drink"><img data-marker-photo="2" src="./assets/markers/seasalt-caramel-latte.svg" alt="Foto marker produk"><div><small>03 · SIGNATURE</small><h3>Seasalt Caramel Latte</h3><p>Latte creamy dengan karamel dan sentuhan sea salt.</p></div></article>
-        <article class="drink"><img data-marker-photo="3" src="./assets/markers/matcha-latte.svg" alt="Foto marker produk"><div><small>04 · NON COFFEE</small><h3>Matcha Latte</h3><p>Matcha earthy dengan susu yang seimbang.</p></div></article>
-        <article class="drink"><img data-marker-photo="4" src="./assets/markers/americano.svg" alt="Foto marker produk"><div><small>05 · CLASSIC</small><h3>Americano</h3><p>Espresso dengan karakter kopi yang bersih dan bold.</p></div></article>
+        <article class="drink"><img data-marker-photo="0" src="./assets/markers/aren-latte.svg" alt="Foto marker produk"><div><small>01 · SIGNATURE</small><h3>Aren Latte</h3><p>Espresso, susu creamy dan manis alami gula aren.</p><button class="drink-action" type="button" data-table-drink="aren" aria-label="Taruh di Meja: Aren Latte">Taruh di Meja</button></div></article>
+        <article class="drink"><img data-marker-photo="1" src="./assets/markers/butterscotch-latte.svg" alt="Foto marker produk"><div><small>02 · SIGNATURE</small><h3>Butterscotch Latte</h3><p>Perpaduan espresso dan butterscotch yang lembut.</p><button class="drink-action" type="button" data-table-drink="butterscotch" aria-label="Taruh di Meja: Butterscotch Latte">Taruh di Meja</button></div></article>
+        <article class="drink"><img data-marker-photo="2" src="./assets/markers/seasalt-caramel-latte.svg" alt="Foto marker produk"><div><small>03 · SIGNATURE</small><h3>Seasalt Caramel Latte</h3><p>Latte creamy dengan karamel dan sentuhan sea salt.</p><button class="drink-action" type="button" data-table-drink="seasalt" aria-label="Taruh di Meja: Seasalt Caramel Latte">Taruh di Meja</button></div></article>
+        <article class="drink"><img data-marker-photo="3" src="./assets/markers/matcha-latte.svg" alt="Foto marker produk"><div><small>04 · NON COFFEE</small><h3>Matcha Latte</h3><p>Matcha earthy dengan susu yang seimbang.</p><button class="drink-action" type="button" data-table-drink="matcha" aria-label="Taruh di Meja: Matcha Latte">Taruh di Meja</button></div></article>
+        <article class="drink"><img data-marker-photo="4" src="./assets/markers/americano.svg" alt="Foto marker produk"><div><small>05 · CLASSIC</small><h3>Americano</h3><p>Espresso dengan karakter kopi yang bersih dan bold.</p><button class="drink-action" type="button" data-table-drink="americano" aria-label="Taruh di Meja: Americano">Taruh di Meja</button></div></article>
       </div>
     </section>
     <section class="how"><p class="eyebrow">HOW IT WORKS</p><h2>Tiga langkah menuju pengalaman baru.</h2><div class="steps"><div><b>01</b><h3>Pilih menu</h3><p>Temukan salah satu kartu marker pada buku menu.</p></div><div><b>02</b><h3>Pindai gambar</h3><p>Arahkan kamera smartphone ke gambar menu.</p></div><div><b>03</b><h3>Lihat dalam AR</h3><p>Visualisasi 3D minuman muncul di atas marker.</p></div></div></section>
@@ -66,7 +66,7 @@
   <dialog id="tableDialog" aria-labelledby="tableTitle">
     <div class="table-heading">
       <h2 id="tableTitle">Taruh di Meja</h2>
-      <form method="dialog"><button class="secondary" aria-label="Tutup Taruh di Meja">✕</button></form>
+      <form method="dialog"><button class="secondary" type="submit">Kembali</button></form>
     </div>
     <label for="tableDrink">Pilih minuman</label>
     <select id="tableDrink"></select>
@@ -78,10 +78,10 @@
     </div>
     <div id="tableOverlay" hidden>
       <div class="ar-top">
-        <span>TARUH DI MEJA</span>
+        <span id="tableActiveDrink">Taruh di Meja</span>
         <div class="experience-actions">
           <button data-ambient-toggle type="button" aria-pressed="false">Musik</button>
-          <button id="endTable" aria-label="Tutup kamera">✕</button>
+          <button id="endTable" type="button">Kembali</button>
         </div>
       </div>
       <div class="ar-bottom table-bottom">

@@ -60,6 +60,21 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .5rem 0 0; let
 .count { padding: .55rem .85rem; border-radius: 3rem; white-space: nowrap; }
 .menu-grid, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .drink, .steps > div { border-radius: 1.5rem; padding: .55rem; }
+.drink { position: relative; }
+.drink-action {
+  margin-top: .75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.drink-action::after { content: ""; position: absolute; inset: 0; border-radius: 1.5rem; }
+.drink-action:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
 .drink img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; border-radius: 1.05rem; background: #d7bda4; }
 .drink div, .steps > div { padding: 1.25rem; }
 h3 { margin: .35rem 0; font-size: 1.5rem; }
@@ -106,6 +121,7 @@ footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid #8a70524d; lin
 }
 .secondary, #tableDrink { color: var(--ink); background: #fff8ef; border: 1px solid #ac785b; }
 .ar-top [data-ambient-toggle] { width: auto; }
+#endTable { width: auto; padding-inline: .8rem; }
 [data-ambient-toggle][aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ac785b; }
 #tableDialog {
   width: min(32rem, 94vw); max-height: 90dvh; padding: 1.25rem; color: var(--ink);

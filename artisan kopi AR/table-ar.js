@@ -7,6 +7,7 @@ const picker = document.querySelector("#tableDrink");
 const status = document.querySelector("#tableStatus");
 const start = document.querySelector("#startTable");
 const overlay = document.querySelector("#tableOverlay");
+const activeDrink = document.querySelector("#tableActiveDrink");
 const placementStatus = document.querySelector("#placementStatus");
 const move = document.querySelector("#moveDrink");
 
@@ -20,12 +21,18 @@ const minimumUpwardNormal = Math.cos(Math.PI / 12);
 let renderer, world, camera, drink, ring, point, candidate;
 let session, hitSource;
 let pending = false;
-let supported = false;
+let supported = Boolean(navigator.xr);
+let openedFromMenu = false;
 let stableSince;
 let currentModel;
 let pointerX;
 
 labels.forEach((label, index) => picker.add(new Option(label, index)));
+
+navigator.xr?.isSessionSupported("immersive-ar").then(available => {
+  supported = available;
+  if (!available && !pending && !session) showDrink();
+}).catch(() => {});
 
 function setupViewer() {
   const THREE = window.AFRAME.THREE;
@@ -70,14 +77,16 @@ function renderPreview() {
 }
 
 function showDrink() {
-  if (!dialog.open || !renderer || session) return;
+  if (!dialog.open || !renderer) return;
 
-  const source = models[picker.value].getObject3D("mesh");
+  const source = models[picker.value].getObject3D?.("mesh");
   drink.clear();
   currentModel = null;
   start.disabled = true;
   if (!source) {
-    status.textContent = "Model sedang dimuat. Jika gambar 3D belum muncul, coba muat ulang halaman.";
+    if (!pending) status.textContent = supported
+      ? "Model sedang dimuat. Jika gambar 3D belum muncul, coba muat ulang halaman."
+      : unsupportedMessage;
     renderPreview();
     return;
   }
@@ -93,8 +102,14 @@ function showDrink() {
   drink.add(normalized);
   drink.position.set(0, 0, 0);
   drink.rotation.y = 0;
+  if (session) {
+    resetPlacement();
+    return;
+  }
   drink.visible = true;
-  status.textContent = supported ? "Geser model untuk memutarnya, atau buka kamera untuk mencoba di meja." : unsupportedMessage;
+  if (!pending) status.textContent = supported
+    ? "Geser model untuk memutarnya, atau buka kamera untuk mencoba di meja."
+    : unsupportedMessage;
   start.disabled = !supported || pending;
   renderPreview();
 }
@@ -104,11 +119,11 @@ function resetPlacement() {
   drink.visible = false;
   ring.visible = false;
   move.hidden = true;
-  placementStatus.textContent = searchMessage;
+  placementStatus.textContent = currentModel ? searchMessage : "Memuat model " + labels[picker.value] + "…";
 }
 
 function trackSurface(time, frame) {
-  if (drink.visible || !hitSource) return;
+  if (!currentModel || drink.visible || !hitSource) return;
   const referenceSpace = renderer.xr.getReferenceSpace();
   const pose = frame.getHitTestResults(hitSource)[0]?.getPose(referenceSpace);
   if (!pose || pose.transform.matrix[5] < minimumUpwardNormal) {
@@ -144,7 +159,7 @@ function finishSession(endedSession) {
   hitSource?.cancel();
   hitSource = null;
   session = null;
-  pending = false;
+  picker.disabled = pending;
   renderer.setAnimationLoop(null);
   overlay.hidden = true;
   resetPlacement();
@@ -154,12 +169,14 @@ function finishSession(endedSession) {
 }
 
 async function startSession() {
-  if (pending || session || !currentModel) return;
+  if (pending || session || !supported) return;
   startAmbient();
   pending = true;
   start.disabled = true;
   picker.disabled = true;
   status.textContent = "Mempersiapkan kamera AR…";
+  activeDrink.textContent = labels[picker.value];
+  placementStatus.textContent = status.textContent;
   overlay.hidden = false;
 
   let requested;
@@ -184,7 +201,7 @@ async function startSession() {
     await renderer.xr.setSession(requested);
     const viewerSpace = await requested.requestReferenceSpace("viewer");
     const source = await requested.requestHitTestSource({ space: viewerSpace });
-    if (session !== requested) {
+    if (session !== requested || !dialog.open) {
       source.cancel();
       return;
     }
@@ -202,44 +219,59 @@ async function startSession() {
       finishSession(requested);
     }
     overlay.hidden = true;
-    status.textContent = "Kamera AR gagal dibuka. Periksa izin kamera dan Google Play Services untuk AR, lalu coba lagi.";
+    if (error.name === "NotSupportedError") supported = false;
+    status.textContent = supported
+      ? "Kamera AR gagal dibuka. Periksa izin kamera dan Google Play Services untuk AR, lalu coba lagi."
+      : unsupportedMessage;
     console.warn("Kamera AR:", error);
   } finally {
     pending = false;
-    picker.disabled = false;
+    picker.disabled = Boolean(session);
     start.disabled = !supported || Boolean(session) || !currentModel;
   }
 }
 
-document.querySelector("#openTable").addEventListener("click", async () => {
-  if (pending || session) return;
+function openTable(drinkIndex) {
+  if (pending || session || dialog.open) return;
+  openedFromMenu = drinkIndex !== undefined;
+  if (openedFromMenu) picker.value = drinkIndex;
   dialog.showModal();
   status.textContent = "Mempersiapkan pratinjau 3D…";
   try {
     if (!renderer) setupViewer();
     showDrink();
-    supported = await navigator.xr?.isSessionSupported("immersive-ar") === true;
-    showDrink();
+    // Request immersive AR during the card click, even while its model is still loading.
+    if (openedFromMenu) startSession();
   } catch (error) {
     status.textContent = "Pratinjau atau kamera AR belum tersedia pada browser ini.";
     console.warn("Pratinjau AR:", error);
   }
-});
+}
 
+document.querySelector("#openTable").addEventListener("click", () => openTable());
+document.querySelectorAll("[data-table-drink]").forEach(card => {
+  const drinkIndex = models.findIndex(model => model.dataset.drink === card.dataset.tableDrink);
+  card.addEventListener("click", () => openTable(drinkIndex));
+});
 picker.addEventListener("change", showDrink);
-models.forEach(model => model.addEventListener("model-loaded", showDrink));
+models.forEach((model, index) => {
+  model.addEventListener("model-loaded", () => {
+    if (picker.selectedIndex === index) showDrink();
+  });
+});
 start.addEventListener("click", startSession);
 move.addEventListener("click", resetPlacement);
 document.querySelector("#endTable").addEventListener("click", () => {
-  if (session) session.end().catch(console.warn);
-  else if (pending) dialog.close();
+  if (openedFromMenu || !session) dialog.close();
+  else session.end().catch(console.warn);
 });
 dialog.addEventListener("cancel", event => {
-  if (!session) return;
+  if (!session || openedFromMenu) return;
   event.preventDefault();
   session.end().catch(console.warn);
 });
 dialog.addEventListener("close", () => {
+  overlay.hidden = true;
   session?.end().catch(console.warn);
 });
 preview.addEventListener("pointerdown", event => {
